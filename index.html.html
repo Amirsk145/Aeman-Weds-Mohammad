@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2a22" />
+  <meta name="color-scheme" content="dark" />
+  <title>Aeman &amp; Mohammad – Nikah Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Infant:ital,wght@0,400;0,600;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --night: #061a14;
+      --em: #0b2a22;
+      --em-light: #134236;
+      --gold: #e6bf72;
+      --gold2: #b88a38;
+      --ivory: #fbf0d9;
+      --ink: #4b1020;
+      --couple-img: url('couple.webp');
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--night);
+    }
+
+    html.locked {
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--night);
+      color: var(--ivory);
+      font-family: 'Cormorant Infant', Georgia, serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-script {
+      font-family: 'Pinyon Script', cursive;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+    }
+
+    .islamic-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e6bf72' stroke-width='0.9'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Cover Screen & Bokeh */
+    .cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 38%, #185643 0%, var(--em) 55%, #03100b 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+      padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 16px);
+      overflow: hidden;
+    }
+
+    .cover-screen.enter {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 233, 168, 0.75) 0%, rgba(255, 233, 168, 0) 70%);
+      pointer-events: none;
+      animation: twinkle var(--t, 3s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.12; transform: scale(0.75); }
+      to { opacity: 0.9; transform: scale(1.2) translateY(-12px); }
+    }
+
+    /* 3D Mughal Arch Door with Couple Illustration Split Across Both Leaves */
+    .door-scene {
+      width: min(82vw, 330px);
+      perspective: 1400px;
+      cursor: pointer;
+      transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1) 0.35s;
+    }
+
+    .cover-screen.enter .door-scene {
+      transform: scale(3.5);
+    }
+
+    .arch-frame {
+      border: 2.5px solid var(--gold);
+      border-radius: 48% 48% 6px 6px / 24% 24% 6px 6px;
+      box-shadow: 0 0 0 5px rgba(230, 191, 114, 0.16), 0 18px 50px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      background: #04130e;
+      position: relative;
+      aspect-ratio: 10 / 11.5;
+      container-type: inline-size;
+    }
+
+    .door-interior {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, #fff3c4 0%, #e6bf72 45%, #8f6019 100%);
+    }
+
+    .door-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background-color: #0b2a22;
+      background-image: var(--couple-img);
+      background-repeat: no-repeat;
+      background-size: 200% 100%;
+      border-top: 1px solid rgba(230, 191, 114, 0.4);
+      backface-visibility: hidden;
+      transition: transform 0.95s cubic-bezier(0.65, 0, 0.25, 1);
+      overflow: hidden;
+    }
+
+    .door-leaf.left {
+      left: 0;
+      background-position: 0% center;
+      transform-origin: 0% 50%;
+      border-right: 1px solid rgba(230, 191, 114, 0.7);
+      box-shadow: inset -4px 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .door-leaf.right {
+      right: 0;
+      background-position: 100% center;
+      transform-origin: 100% 50%;
+      border-left: 1px solid rgba(230, 191, 114, 0.7);
+      box-shadow: inset 4px 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .cover-screen.opening .door-leaf.left {
+      transform: rotateY(-108deg);
+    }
+
+    .cover-screen.opening .door-leaf.right {
+      transform: rotateY(108deg);
+    }
+
+    .door-knob {
+      position: absolute;
+      top: 52%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff6cf, #c79a3f 60%, #6e4810);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      z-index: 2;
+    }
+
+    .door-leaf.left .door-knob { right: 8px; }
+    .door-leaf.right .door-knob { left: 8px; }
+
+    .pulse-btn {
+      animation: pulseGold 2.4s infinite;
+    }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(230, 191, 114, 0.65); }
+      75%, 100% { box-shadow: 0 0 0 16px rgba(230, 191, 114, 0); }
+    }
+
+    .petal {
+      position: absolute;
+      top: -5%;
+      background: radial-gradient(circle at 30% 30%, #e85a71, #8f182e);
+      border-radius: 80% 0 80% 0;
+      opacity: 0.72;
+      pointer-events: none;
+      animation: fallDown linear infinite;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      100% { transform: translate3d(var(--x, 40px), 108vh, 0) rotate(540deg); }
+    }
+
+    .reveal-fade {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease var(--d, 0s), transform 0.9s ease var(--d, 0s);
+    }
+
+    html.in .reveal-fade {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-clip {
+      display: inline-block;
+      clip-path: inset(-25% 100% -25% -10%);
+      transition: clip-path 1.2s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0.3s);
+    }
+
+    html.in .reveal-clip {
+      clip-path: inset(-25% -10% -25% -10%);
+    }
+
+    .sky-svg * {
+      transition: all 3.2s ease-in-out;
+    }
+
+    .sky-svg .sun-disc { transform: translateY(0); }
+    .sky-svg.night-mode .sun-disc { transform: translateY(95px); }
+    .sky-svg .day-grad { opacity: 1; }
+    .sky-svg.night-mode .day-grad { opacity: 0; }
+    .sky-svg .moon-group, .sky-svg .star-dot { opacity: 0; }
+    .sky-svg .moon-group { transform: translateY(20px); }
+    .sky-svg.night-mode .moon-group { opacity: 1; transform: translateY(0); transition-delay: 1.4s; }
+    .sky-svg.night-mode .star-dot { opacity: 1; transition-delay: 1.8s; animation: starTwinkle 2.5s ease-in-out 4.5s infinite alternate; }
+
+    @keyframes starTwinkle {
+      to { opacity: 0.25; }
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(19, 66, 54, 0.55) 0%, rgba(6, 26, 20, 0.82) 100%);
+      border: 1px solid rgba(230, 191, 114, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(251, 240, 217, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
+      }
+      .reveal-clip { clip-path: none !important; }
+      .reveal-fade { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#e6bf72] selection:text-[#4b1020]">
+
+  <!-- 1. INTERACTIVE ARCH DOOR COVER SCREEN WITH COUPLE IMAGE ON DOOR -->
+  <div id="cover" class="cover-screen" role="dialog" aria-modal="true" aria-label="Nikah Invitation Cover">
+    <div id="bokeh-container" class="absolute inset-0 pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col items-center text-center max-w-md w-full gap-2 sm:gap-3">
+      <p class="font-arabic text-2xl sm:text-3xl text-[#e6bf72] drop-shadow">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </p>
+      <p class="italic text-base sm:text-lg text-[#fbf0d9]/85 tracking-wide">
+        You are warmly invited
+      </p>
+      <h1 class="font-script text-4xl sm:text-5xl text-[#e6bf72] leading-tight drop-shadow-md">
+        Aeman &amp; Mohammad
+      </h1>
+      <p class="italic text-sm sm:text-base text-[#fbf0d9]/80 -mt-1 mb-1">
+        A celebration of love, family &amp; togetherness
+      </p>
+
+      <div id="door-scene" class="door-scene my-1" tabindex="0" role="button" aria-label="Tap to open the Nikah invitation doors">
+        <div class="arch-frame">
+          <div class="door-interior"></div>
+
+          <!-- Left Door Leaf (Couple Left Half) -->
+          <div class="door-leaf left">
+            <div class="door-knob"></div>
+          </div>
+
+          <!-- Right Door Leaf (Couple Right Half) -->
+          <div class="door-leaf right">
+            <div class="door-knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-btn" type="button" class="pulse-btn mt-2 px-7 py-2.5 rounded-full bg-gradient-to-b from-[#f7de97] to-[#cf9f45] text-[#4b1020] font-semibold text-base sm:text-lg tracking-wide shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer">
+        Open Invitation &#10022;
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN INVITATION CONTENT -->
+  <main class="relative">
+
+    <!-- 2. MAIN HERO SECTION -->
+    <section id="hero" class="relative min-h-[100svh] flex flex-col items-center justify-center text-center px-5 py-16 overflow-hidden bg-[radial-gradient(ellipse_at_50%_28%,#165240_0%,#0b2a22_58%,#061a14_100%)]">
+      <div class="islamic-pattern absolute inset-0 opacity-10 pointer-events-none"></div>
+      <div id="petals-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+        <div class="reveal-fade text-[#e6bf72] text-xl tracking-[0.4em] mb-3 opacity-85" style="--d: 0.1s">
+          &#10087; &#10087;
+        </div>
+
+        <p class="font-arabic reveal-fade text-3xl sm:text-4xl md:text-5xl text-[#e6bf72] mb-4 drop-shadow" style="--d: 0.2s">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+
+        <p class="reveal-fade italic text-lg sm:text-xl text-[#fbf0d9]/85 tracking-wide" style="--d: 0.35s">
+          Together with their families
+        </p>
+
+        <h2 class="font-script text-6xl sm:text-8xl md:text-9xl text-[#e6bf72] leading-[1.02] my-3 drop-shadow-[0_6px_26px_rgba(0,0,0,0.65)]">
+          <span class="reveal-clip block" style="--d: 0.45s">Aeman</span>
+          <span class="reveal-fade block font-serif italic text-2xl sm:text-3xl text-[#fbf0d9]/90 my-1" style="--d: 0.8s">&amp;</span>
+          <span class="reveal-clip block" style="--d: 0.9s">Mohammad</span>
+        </h2>
+
+        <p class="reveal-fade italic text-lg sm:text-xl text-[#fbf0d9]/90 max-w-md mt-2 leading-relaxed" style="--d: 1.2s">
+          Request the honour of your presence as they celebrate their <strong class="font-semibold text-[#e6bf72] not-italic">Nikah</strong>
+        </p>
+
+        <div class="reveal-fade mt-6 px-6 py-2.5 rounded-full border border-[#e6bf72]/45 bg-[#061a14]/70 backdrop-blur-md text-sm sm:text-base tracking-wider text-[#fbf0d9] shadow-lg" style="--d: 1.4s">
+          Friday, 15 January 2027 &middot; Mumbai, Maharashtra
+        </div>
+
+        <a href="#countdown" class="reveal-fade mt-10 inline-flex items-center gap-2 text-sm uppercase tracking-[0.22em] text-[#e6bf72]/85 hover:text-[#e6bf72] transition" style="--d: 1.6s">
+          Scroll to explore <span class="animate-bounce inline-block">&darr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. LIVE COUNTDOWN SECTION -->
+    <section id="countdown" class="relative py-20 sm:py-24 px-5 text-center border-t border-[#e6bf72]/15 bg-gradient-to-b from-[#061a14] via-[#09241d] to-[#061a14]">
+      <div class="max-w-3xl mx-auto">
+        <p class="uppercase tracking-[0.26em] text-xs sm:text-sm text-[#e6bf72] mb-2">
+          The countdown begins
+        </p>
+        <h2 class="italic text-3xl sm:text-5xl text-[#fbf0d9] font-normal mb-10">
+          Until our Nikah
+        </h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 max-w-2xl mx-auto">
+          <div class="glass-card rounded-2xl py-5 px-3">
+            <span id="cd-days" class="block text-4xl sm:text-6xl text-[#e6bf72] font-normal tabular-nums leading-none">--</span>
+            <span class="block italic text-base sm:text-lg text-[#fbf0d9]/80 mt-2">Days</span>
+          </div>
+          <div class="glass-card rounded-2xl py-5 px-3">
+            <span id="cd-hours" class="block text-4xl sm:text-6xl text-[#e6bf72] font-normal tabular-nums leading-none">--</span>
+            <span class="block italic text-base sm:text-lg text-[#fbf0d9]/80 mt-2">Hours</span>
+          </div>
+          <div class="glass-card rounded-2xl py-5 px-3">
+            <span id="cd-mins" class="block text-4xl sm:text-6xl text-[#e6bf72] font-normal tabular-nums leading-none">--</span>
+            <span class="block italic text-base sm:text-lg text-[#fbf0d9]/80 mt-2">Minutes</span>
+          </div>
+          <div class="glass-card rounded-2xl py-5 px-3">
+            <span id="cd-secs" class="block text-4xl sm:text-6xl text-[#e6bf72] font-normal tabular-nums leading-none">--</span>
+            <span class="block italic text-base sm:text-lg text-[#fbf0d9]/80 mt-2">Seconds</span>
+          </div>
+        </div>
+
+        <p class="italic text-base sm:text-lg text-[#fbf0d9]/75 mt-8">
+          Counting down to Friday, 15 January 2027 &middot; 7:00 PM IST
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. SAVE THE DATE & VENUE CARD -->
+    <section id="event-details" class="relative py-20 sm:py-28 px-5 text-center border-t border-[#e6bf72]/15">
+      <div class="islamic-pattern absolute inset-0 opacity-[0.06] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+        <p class="uppercase tracking-[0.26em] text-xs sm:text-sm text-[#e6bf72] mb-2">
+          Save the date
+        </p>
+        <h2 class="italic text-3xl sm:text-5xl text-[#fbf0d9] font-normal mb-8">
+          The Nikah Celebration
+        </h2>
+
+        <div class="mb-8">
+          <svg id="sky-svg" class="sky-svg w-48 sm:w-56 mx-auto drop-shadow-[0_0_28px_rgba(230,191,114,0.28)]" viewBox="0 0 200 260" aria-hidden="true">
+            <defs>
+              <clipPath id="mosque-arch">
+                <path d="M4 256V100C4 44 46 4 100 4s96 40 96 96v156z"/>
+              </clipPath>
+              <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#08142c"/>
+                <stop offset="100%" stop-color="#134e3e"/>
+              </linearGradient>
+              <linearGradient id="dusk-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e87a43"/>
+                <stop offset="100%" stop-color="#ffd580"/>
+              </linearGradient>
+              <mask id="crescent-mask">
+                <rect width="200" height="260" fill="#fff"/>
+                <circle cx="148" cy="62" r="15" fill="#000"/>
+              </mask>
+            </defs>
+            <g clip-path="url(#mosque-arch)">
+              <rect width="200" height="260" fill="url(#night-sky)"/>
+              <rect class="day-grad" width="200" height="260" fill="url(#dusk-sky)"/>
+              <g class="moon-group">
+                <circle cx="138" cy="68" r="17" fill="#f7e4a8" mask="url(#crescent-mask)"/>
+              </g>
+              <g fill="#fff">
+                <circle class="star-dot" cx="42" cy="52" r="1.5"/>
+                <circle class="star-dot" cx="72" cy="32" r="1.2"/>
+                <circle class="star-dot" cx="108" cy="46" r="1.4"/>
+                <circle class="star-dot" cx="165" cy="40" r="1.2"/>
+                <circle class="star-dot" cx="54" cy="94" r="1.1"/>
+                <circle class="star-dot" cx="175" cy="90" r="1.3"/>
+              </g>
+              <circle class="sun-disc" cx="100" cy="112" r="22" fill="#fff3c2"/>
+              <path d="M0 200H38V150l5-12 5 12v50h24C72 160 84 142 100 138c16 4 28 22 28 62h24V150l5-12 5 12v50h38v60H0z" fill="#04120d"/>
+              <rect x="99" y="126" width="2" height="12" fill="#04120d"/>
+            </g>
+            <path d="M4 256V100C4 44 46 4 100 4s96 40 96 96v156z" fill="none" stroke="#e6bf72" stroke-width="2.5"/>
+          </svg>
+          <p class="italic text-sm text-[#fbf0d9]/70 mt-3">
+            After Maghrib, when the sky turns to dusk
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-7 sm:p-10 w-full text-center relative overflow-hidden">
+          <div class="text-[#e6bf72] text-sm tracking-[0.35em] uppercase mb-2">
+            &#10022; Ceremony &#10022;
+          </div>
+          <h3 class="font-script text-5xl sm:text-6xl text-[#e6bf72] mb-4">
+            Nikah
+          </h3>
+
+          <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#e6bf72]/60 to-transparent mx-auto my-5"></div>
+
+          <div class="space-y-4 text-lg sm:text-xl">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-[#e6bf72]/80">Date</p>
+              <p class="font-semibold text-2xl sm:text-3xl text-[#fbf0d9] mt-0.5">
+                Friday, 15 January 2027
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-[#e6bf72]/80">Time</p>
+              <p class="italic text-xl sm:text-2xl text-[#fbf0d9]/95 mt-0.5">
+                After Maghrib &middot; 7:00 PM IST onwards
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-[#e6bf72]/80">Venue</p>
+              <p class="font-semibold text-xl sm:text-2xl text-[#e6bf72] mt-1">
+                Rail Nikunj AC Hall
+              </p>
+              <p class="text-base sm:text-lg text-[#fbf0d9]/85">
+                Western Railway, Mumbai Central, Mumbai
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rail+Nikunj+AC+Hall+Western+Railway+Mumbai+Central+Mumbai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-full border border-[#e6bf72] bg-[#e6bf72]/10 text-[#fbf0d9] text-base hover:bg-[#e6bf72] hover:text-[#4b1020] transition font-medium"
+            >
+              View location &#8599;
+            </a>
+            <a
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aeman+%26+Mohammad+-+Nikah&dates=20270115T133000Z/20270115T163000Z&details=Nikah+of+Aeman+%26+Mohammad+after+Maghrib,+7:00+PM+IST+onwards.&location=Rail+Nikunj+AC+Hall,+Western+Railway,+Mumbai+Central,+Mumbai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-full border border-[#e6bf72] bg-[#e6bf72]/10 text-[#fbf0d9] text-base hover:bg-[#e6bf72] hover:text-[#4b1020] transition font-medium"
+            >
+              Add to calendar &#10022;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE QUOTES & DUAS CAROUSEL -->
+    <section id="notes" class="relative py-20 sm:py-24 px-5 text-center border-t border-[#e6bf72]/15 bg-gradient-to-b from-[#061a14] via-[#0a271f] to-[#061a14]">
+      <div class="max-w-2xl mx-auto">
+        <p class="uppercase tracking-[0.26em] text-xs sm:text-sm text-[#e6bf72] mb-2">
+          A little note from us
+        </p>
+        <h2 class="italic text-3xl sm:text-5xl text-[#fbf0d9] font-normal mb-10">
+          With love &amp; duas
+        </h2>
+
+        <div class="glass-card rounded-3xl p-7 sm:p-10 relative min-h-[260px] flex flex-col justify-between">
+          <div id="carousel-content" class="transition-opacity duration-300 my-auto"></div>
+
+          <div class="mt-8 pt-4 border-t border-[#e6bf72]/15 flex items-center justify-between gap-4">
+            <button
+              id="prev-slide"
+              type="button"
+              aria-label="Previous note"
+              class="w-10 h-10 rounded-full border border-[#e6bf72]/50 text-[#e6bf72] hover:bg-[#e6bf72] hover:text-[#4b1020] transition flex items-center justify-center cursor-pointer"
+            >
+              &larr;
+            </button>
+
+            <div id="carousel-dots" class="flex items-center gap-2.5" role="tablist" aria-label="Slide navigation"></div>
+
+            <button
+              id="next-slide"
+              type="button"
+              aria-label="Next note"
+              class="w-10 h-10 rounded-full border border-[#e6bf72]/50 text-[#e6bf72] hover:bg-[#e6bf72] hover:text-[#4b1020] transition flex items-center justify-center cursor-pointer"
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING BLESSINGS & FOOTER -->
+    <footer class="relative py-20 sm:py-28 px-5 text-center border-t border-[#e6bf72]/15 overflow-hidden">
+      <div class="islamic-pattern absolute inset-0 opacity-[0.07] pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-xl mx-auto flex flex-col items-center">
+        <p class="uppercase tracking-[0.26em] text-xs sm:text-sm text-[#e6bf72] mb-2">
+          With the blessings of our families
+        </p>
+        <h2 class="italic text-3xl sm:text-5xl text-[#fbf0d9] font-normal mb-9">
+          We can’t wait to see you
+        </h2>
+
+        <div class="w-56 sm:w-64 mx-auto mb-8 p-3 rounded-t-full border-2 border-[#e6bf72]/70 bg-gradient-to-b from-[#134236]/60 to-[#061a14] shadow-[0_0_45px_rgba(230,191,114,0.2)]">
+          <svg class="w-full h-auto" viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 242V110C12 52 54 12 110 12s98 40 98 98v132H12z" stroke="#e6bf72" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="65" y1="26" x2="65" y2="78" stroke="#e6bf72" stroke-width="1.2"/>
+            <path d="M55 86L65 76L75 86V110L65 120L55 110V86Z" fill="#e6bf72" fill-opacity="0.2" stroke="#e6bf72" stroke-width="1.3"/>
+            <circle cx="65" cy="98" r="4" fill="#fff3c2"/>
+            <line x1="155" y1="26" x2="155" y2="78" stroke="#e6bf72" stroke-width="1.2"/>
+            <path d="M145 86L155 76L165 86V110L155 120L145 110V86Z" fill="#e6bf72" fill-opacity="0.2" stroke="#e6bf72" stroke-width="1.3"/>
+            <circle cx="155" cy="98" r="4" fill="#fff3c2"/>
+            <path d="M124 128A26 26 0 1 1 98 102A20 20 0 1 0 124 128Z" fill="#e6bf72"/>
+            <polygon points="122,102 124,108 130,108 125,112 127,118 122,114 117,118 119,112 114,108 120,108" fill="#fbf0d9"/>
+            <path d="M55 215C75 190 95 190 110 215C125 190 145 190 165 215" stroke="#e6bf72" stroke-width="1.4"/>
+            <circle cx="110" cy="186" r="5" fill="#e6bf72"/>
+            <path d="M80 225H140" stroke="#e6bf72" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <p class="font-arabic text-2xl sm:text-3xl text-[#e6bf72] leading-relaxed mb-4">
+          بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+        </p>
+
+        <p class="italic text-lg sm:text-xl text-[#fbf0d9]/90 leading-relaxed max-w-md">
+          Your presence and heartfelt prayers will make the beginning of our forever truly complete.
+        </p>
+
+        <p class="font-script text-5xl sm:text-6xl text-[#e6bf72] mt-6 mb-2">
+          Aeman &amp; Mohammad
+        </p>
+
+        <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-[#fbf0d9]/65 mb-8">
+          With love &middot; 15th January, 2027 &middot; Mumbai
+        </p>
+
+        <button
+          id="replay-btn"
+          type="button"
+          class="px-6 py-2.5 rounded-full border border-[#e6bf72]/60 text-sm tracking-wider uppercase text-[#e6bf72] hover:bg-[#e6bf72] hover:text-[#4b1020] transition cursor-pointer"
+        >
+          Replay Door Opening &#8634;
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const cover = document.getElementById('cover');
+      const openBtn = document.getElementById('open-btn');
+      const doorScene = document.getElementById('door-scene');
+      const replayBtn = document.getElementById('replay-btn');
+      const bokehContainer = document.getElementById('bokeh-container');
+      const petalsContainer = document.getElementById('petals-container');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Auto-detect couple.webp or couple.webp.webp for door leaves
+      const testImg = new Image();
+      testImg.onerror = () => {
+        root.style.setProperty('--couple-img', "url('couple.webp.webp')");
+      };
+      testImg.src = 'couple.webp';
+
+      root.classList.add('locked');
+
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'bokeh';
+        const size = 10 + Math.random() * 28;
+        dot.style.cssText = `
+          width: ${size}px;
+          height: ${size}px;
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          --t: ${2 + Math.random() * 3}s;
+          animation-delay: -${Math.random() * 4}s;
+        `;
+        bokehContainer.appendChild(dot);
+      }
+
+      if (!prefersReducedMotion) {
+        for (let i = 0; i < 12; i++) {
+          const petal = document.createElement('span');
+          petal.className = 'petal';
+          const size = 8 + Math.random() * 8;
+          petal.style.cssText = `
+            width: ${size}px;
+            height: ${size * 1.3}px;
+            left: ${Math.random() * 100}%;
+            --x: ${Math.random() * 140 - 70}px;
+            animation-duration: ${10 + Math.random() * 7}s;
+            animation-delay: -${Math.random() * 12}s;
+          `;
+          petalsContainer.appendChild(petal);
+        }
+      }
+
+      // Door opens directly into the main invitation slide
+      function openInvitation() {
+        if (cover.classList.contains('opening')) return;
+        cover.classList.add('opening');
+
+        setTimeout(() => {
+          cover.classList.add('enter');
+          root.classList.remove('locked');
+          root.classList.add('in');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }, 700);
+
+        setTimeout(() => {
+          cover.style.display = 'none';
+        }, 1350);
+      }
+
+      openBtn.addEventListener('click', openInvitation);
+      doorScene.addEventListener('click', openInvitation);
+      doorScene.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openInvitation();
+        }
+      });
+
+      replayBtn.addEventListener('click', () => {
+        cover.style.display = 'flex';
+        void cover.offsetWidth;
+        cover.classList.remove('opening', 'enter');
+        root.classList.remove('in');
+        root.classList.add('locked');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+
+      const targetDate = new Date('2027-01-15T19:00:00+05:30').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetDate - Date.now());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMins.textContent = String(mins).padStart(2, '0');
+        elSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const skySvg = document.getElementById('sky-svg');
+      const skyObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              skySvg.classList.add('night-mode');
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+      skyObserver.observe(skySvg);
+
+      const slides = [
+        {
+          arabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
+          quote: '“May Allah bless you both, shower His blessings upon you, and unite you together in goodness.”',
+          sub: 'Aapki mojoodgi aur duaon ka intezaar rahega.'
+        },
+        {
+          arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا',
+          quote: '“And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.”',
+          sub: 'Surah Ar-Rum (30:21)'
+        },
+        {
+          arabic: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+          quote: '“Two souls, one path, blessed by the Almighty and surrounded by the warmth of the people we cherish most. Join us as we begin this sacred chapter.”',
+          sub: 'With love, Aeman & Mohammad'
+        }
+      ];
+
+      let currentSlide = 0;
+      const carouselContent = document.getElementById('carousel-content');
+      const dotsContainer = document.getElementById('carousel-dots');
+      const prevBtn = document.getElementById('prev-slide');
+      const nextBtn = document.getElementById('next-slide');
+
+      function renderDots() {
+        dotsContainer.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+          dot.className =
+            idx === currentSlide
+              ? 'w-6 h-2 rounded-full bg-[#e6bf72] transition-all cursor-pointer'
+              : 'w-2 h-2 rounded-full bg-[#e6bf72]/35 hover:bg-[#e6bf72]/65 transition-all cursor-pointer';
+          dot.addEventListener('click', () => goToSlide(idx));
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      function goToSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        carouselContent.style.opacity = '0';
+        setTimeout(() => {
+          const item = slides[currentSlide];
+          carouselContent.innerHTML = `
+            <p class="font-arabic text-2xl sm:text-3xl text-[#e6bf72] leading-relaxed mb-4">${item.arabic}</p>
+            <p class="italic text-lg sm:text-xl text-[#fbf0d9]/95 leading-relaxed mb-3">${item.quote}</p>
+            <p class="text-sm sm:text-base text-[#e6bf72]/85 tracking-wide">${item.sub}</p>
+          `;
+          carouselContent.style.opacity = '1';
+          renderDots();
+        }, 180);
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      const first = slides[0];
+      carouselContent.innerHTML = `
+        <p class="font-arabic text-2xl sm:text-3xl text-[#e6bf72] leading-relaxed mb-4">${first.arabic}</p>
+        <p class="italic text-lg sm:text-xl text-[#fbf0d9]/95 leading-relaxed mb-3">${first.quote}</p>
+        <p class="text-sm sm:text-base text-[#e6bf72]/85 tracking-wide">${first.sub}</p>
+      `;
+      renderDots();
+    })();
+  </script>
+</body>
+</html>
